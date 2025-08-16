@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}User Profile - Car Price Prediction{% endblock %}
+
+{% block content %}
+    <!-- Main content -->
+    <section class="bg-gradient-to-br from-blue-50 via-white to-green-50 min-h-screen pt-16">
+        <!-- Content Container -->
+        <div class="p-4 sm:p-6 lg:p-8">
+            <div class="max-w-2xl mx-auto">
+                <!-- Profile Header -->
+                <div class="card-gradient rounded-xl shadow-glow p-6 sm:p-8 border border-gray-200 mb-6">
+                    <div class="text-center mb-6">
+                        <div class="bg-gradient-to-br from-blue-500 to-green-600 w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center mx-auto mb-4 shadow-glow">
+                            <i class="fas fa-user text-white text-3xl sm:text-4xl"></i>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">{{ user.username }}</h2>
+                        <p class="text-gray-600 text-sm sm:text-base">{{ user.email }}</p>
+                        <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800 mt-2">
+                            <i class="fas fa-check-circle mr-1"></i>Verified User
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Details -->
+                <div class="card-gradient rounded-xl shadow-glow p-6 sm:p-8 border border-gray-200 mb-6">
+                    <h3 class="text-xl sm:text-2xl font-semibold text-gray-800 mb-4 sm:mb-6">
+                        <i class="fas fa-info-circle mr-2 text-blue-600"></i>Account Information
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                            <div class="bg-gray-50 border border-gray-200 rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-gray-800">
+                                {{ user.username }}
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <div class="bg-gray-50 border border-gray-200 rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-gray-800">
+                                {{ user.email }}
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Account Type</label>
+                            <div class="bg-gray-50 border border-gray-200 rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-gray-800">
+                                <span class="inline-flex items-center">
+                                    <i class="fas fa-user mr-2 text-blue-600"></i>
+                                    {{ user.role.title() }}
+                                </span>
+                            </div>
+                        </div>
+                        
+                    <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Member Since</label>
+                            <div class="bg-gray-50 border border-gray-200 rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-gray-800">
+                                {% if user.created_at %}
+                                    {% if user.created_at is string %}
+                                        {{ user.created_at }}
+                                    {% else %}
+                                        {{ user.created_at.strftime('%B %d, %Y') }}
+                                    {% endif %}
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
